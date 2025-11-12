@@ -17,7 +17,7 @@ class Product(models.Model):
     name = models.CharField(max_length=200,null=False,blank=False)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    status = models.CharField(PRODUCT_STATUS, max_length=15)
+    status = models.CharField(choices=PRODUCT_STATUS, max_length=15, default='pending')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now_add=True)
 
@@ -28,7 +28,7 @@ class Product(models.Model):
         return self.name
 
 class User(AbstractUser):
-    role = models.CharField(USER_ROLE, max_length=20)
+    role = models.CharField(choices=USER_ROLE, max_length=20, default='end_user')
     user_permissions = models.ManyToManyField(Permission,
             verbose_name='user permissions',
             blank=True,
@@ -44,6 +44,3 @@ class User(AbstractUser):
             related_name='cp360bazar_users',
             related_query_name='cp360bazar_user',
         )
-
-    def __str__(self):
-        return self.username
